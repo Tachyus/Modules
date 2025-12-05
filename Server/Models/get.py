@@ -1,17 +1,20 @@
-
-
-# Welcome to server function builder
-# Default api's
-# flask      Library for http response structure
-
 import flask
-import json
+import io
+import matplotlib
+matplotlib.use("Agg")  # No graphic interface mode
+import matplotlib.pyplot as plt
 
 def main():
-    method = flask.request.method
+    plt.figure()
+    plt.plot([1, 2, 3], [4, 5, 6])
+    plt.title("Test Matplotlib")
 
-    data = {"result": "Basic response"}
-    response = flask.Response(json.dumps(data), mimetype="application/json")
+    img_bytes = io.BytesIO()
+    plt.savefig(img_bytes, format="png")
+    plt.close() 
+    img_bytes.seek(0)
+
+    response = flask.Response(img_bytes.getvalue(), mimetype="image/png")
     response.headers["Access-Control-Allow-Origin"] = "*"
     response.headers["Access-Control-Allow-Methods"] = "GET, POST, OPTIONS, DELETE, PUT"
     response.headers["Access-Control-Allow-Headers"] = "Authorization, Content-Type"

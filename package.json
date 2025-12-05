@@ -1,0 +1,14 @@
+{
+  "name": "@tachyus/modules",
+  "type": "module",
+  "devDependencies": {
+    "@types/archiver": "^7.0.0",
+    "@types/node": "^24.10.1",
+    "archiver": "^7.0.1",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.9.3"
+  },
+  "scripts": {
+    "register": "node --loader ts-node/esm --experimental-specifier-resolution=node ./index.ts"
+  }
+}
